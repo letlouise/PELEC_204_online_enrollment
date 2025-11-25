@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Registration{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --blue: #216feb;
+        --lightblue: #5392f7;
+        --text-subtle: #96A3B1;
+        --gray: #6C7A89;
+        --gray-dark: #6C7A89;
+        --white: #ffffff;
+
+        --cardcolor: #4e71c2; 
+        --loginbtn: #20c217;
+        --white: #ffffff;
+        --linecolor: #323232; 
+        --activestatus: #55ff4c; 
+        --color: #2ECC71;
+    }
+
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .page-container {
+        width: 100%;
+        max-width: 450px; 
+        text-align: center;
+    }
+    
+    .logo-section {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo-text {
+        font-size: 2em;
+        font-weight: 900;
+    }
+
+    .nav-link { 
+        color: var(--text-subtle);
+        text-decoration: none;
+        font-weight: 400; }
+
+    .form-title {
+        font-size: 2.5em;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .registration-form {
+        width: 100%;
+        text-align: left;
+        margin-top: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.9em;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: var(--white);
+    }
+
+    .registration-form input[type="text"],
+    .registration-form input[type="email"],
+    .registration-form input[type="password"],
+    .registration-form select {
+        width: 100%;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid var(--gray);
+        color: var(--gray);
+        box-sizing: border-box;
+        font-size: 1em;
+    }
+
+    .registration-form select {
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8F9FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+        background-size: 1em;
+        cursor: pointer;
+    }
+
+    .btn {
+        display: block;
+        padding: 18px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        color: var(--white);
+        transition: background-color 0.3s;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background-color: var(--blue);
+        box-shadow: 0 4px 10px rgb(166, 200, 255);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--lightblue); 
+        transform: translateY(-1px);
+        box-shadow: 0 6px 12px rgb(83, 146, 247);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 8px rgb(106, 161, 250);
+    }
+
+    .register-btn {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .login-link-container {
+        margin-top: 20px;
+        font-size: 1em;
+        text-align: center;
+        color: var(--gray-dark)
+    }
+    .login-link {
+        color: var(--blue);
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .login-link:hover {
+        text-decoration: underline;
+    }
+    
+    @media (max-width: 600px) {
+        .page-container {
+            max-width: 90%;
+        }
+        .form-title {
+            font-size: 2em;
+        }
+        .form-subtitle {
+            font-size: 1em;
+        }
+        .btn {
+            padding: 15px 20px;
+            font-size: 1em;
+        }
+    }
+</style>
+
+<div class="main-content">
+    <div class="page-container">
+        <h2 class="form-title">Registration</h2>
+
+        {% if form.non_field_errors %}
+        <div class="message-container">
+            <div class="alert alert-danger" role="alert">
+                <i class="fas fa-times-circle"></i> Please correct the following errors:
+                <ul>
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+
+        <form method="post" class="registration-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_email">Email</label>
+                {{ form.email }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_password1">Password</label>
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_password2">Confirm Password</label>
+                        {{ form.password2 }}
+                        {{ form.password2.errors }}
+            </div>
+            {% if messages %}
+                <div class="message-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-triangle"></i> 
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+            <button type="submit" class="btn btn-primary register-btn">Register</button>
+        </form>
+
+        <div class="login-link-container">
+            Already have an account? <a href="{% url 'studentLogin' %}" class="login-link">Log in here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
